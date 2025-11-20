@@ -35,32 +35,6 @@ def process_claim(claim, image_path=None):
         "sum_ngram":    sum(feat["ngram"])
     }
 
-# def process_claim(claim, image_path=None):
-#     text = claim
-#     # Only use OCR if image_path is a valid non-empty string
-#     if image_path and isinstance(image_path, str) and image_path.strip():
-#         text = extract_text(image_path)
-#     query = build_query(text)
-#     urls = fetch_top_urls(query)
-#     print(f"\n[CLAIM] {claim}\nNumber of URLs fetched: {len(urls)}")
-
-#     feat = {"word_sim":[], "ldr":[], "ngram":[]}  # simple aggregate
-#     for u in urls:
-#         print(f"\n[CLAIM] {claim}\n[SEARCHING URL] {u}")
-#         title, _ = extract_title_paragraphs(u)  # Ignore paragraphs
-#         if not title: continue
-#         feat["word_sim"].append(word_similarity_ratio(query, title))
-#         feat["ldr"].append(levenshtein_ratio(query, title))
-#         feat["ngram"].append(ngram_false_count(title))
-#         # Do NOT process paragraphs
-#     return {
-#         "avg_word_sim": sum(feat["word_sim"])/max(1,len(feat["word_sim"])),
-#         "avg_ldr":      sum(feat["ldr"])/max(1,len(feat["ldr"])),
-#         "sum_ngram":    sum(feat["ngram"])
-#     }
-
-
-
 def main():
     df = pd.read_csv(CLAIMS_CSV)
     rows = []
