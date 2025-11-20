@@ -7,7 +7,7 @@ load_dotenv()
 
 def extract_claim(text: str) -> str:
     """Use Gemini to extract the main factual claim from a paragraph."""
-    api_key = "AIzaSyDQR1o_sPNko4HNALQgPK0fRT-Zxt74oVs"
+    api_key = ""
     if not api_key:
         raise ValueError("❌ GEMINI_API_KEY not found in .env file.")
     
